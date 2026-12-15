@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE}}</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /* Respaldo en un solo archivo: úsalo solo si no se puede crear un deck editable. */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --orange: #FC4C02;
+    --gray: #3C2F38;
+    --white: #FFFFFF;
+    --warm: #F5EDEB;
+    --peach: #FFDCD2;
+    --neutral: #E9E8E9;
+    --blue: #0056EF;
+    --muted: #6E626B;
+  }
+
+  body {
+    font-family: 'Didi Sans', Arial, Helvetica, sans-serif;
+    background: var(--neutral);
+    color: var(--gray);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .container { width: 100%; max-width: 960px; }
+
+  /* Progreso */
+  .progress-track { display: flex; gap: 8px; margin-bottom: 16px; justify-content: center; }
+  .progress-dot { width: 8px; height: 8px; border-radius: 50%; background: #B9B2B6; cursor: pointer; transition: background 0.3s, transform 0.2s; }
+  .progress-dot.active { background: var(--orange); transform: scale(1.3); }
+
+  /* Lámina */
+  .slide {
+    display: none;
+    background: var(--white);
+    border-radius: 8px;
+    padding: 52px 60px 64px;
+    min-height: 540px;
+    position: relative;
+  }
+  .slide.active { display: flex; flex-direction: column; }
+  .slide.warm { background: var(--warm); }
+  .slide.statement { background: var(--orange); justify-content: center; }
+
+  .slide-num { font-size: 13px; color: var(--muted); position: absolute; top: 20px; right: 28px; }
+  .kicker { align-self: flex-start; font-size: 13px; font-weight: 700; color: var(--gray); background: var(--peach); border-radius: 9999px; padding: 4px 14px; margin-bottom: 14px; }
+  .warm .kicker { background: var(--white); }
+
+  .slide-title { font-size: 34px; font-weight: 700; line-height: 1.15; color: var(--gray); margin-bottom: 28px; }
+  .statement .slide-title { color: var(--white); font-size: 44px; }
+
+  .slide-body { flex: 1; display: flex; gap: 36px; align-items: center; }
+  .text-col { flex: 1; }
+  .art-col { flex: 0 0 auto; position: relative; display: flex; align-items: center; justify-content: center; }
+
+  /* Puntos */
+  .point { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
+  .point-marker { font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700; color: var(--orange); min-width: 24px; line-height: 1; }
+  .point-text { font-size: 18px; line-height: 1.5; color: var(--gray); }
+  .point-sub { font-size: 14px; color: var(--muted); margin-top: 3px; }
+  .em { color: var(--orange); font-weight: 700; }
+
+  /* Recuadro de frase clave */
+  .callout { border: 2px solid var(--gray); border-radius: 8px; padding: 12px 18px; margin-top: 18px; background: var(--white); }
+  .hand { font-family: 'Caveat', cursive; font-size: 26px; line-height: 1.2; color: var(--orange); }
+  .callout .hand { color: var(--gray); }
+  .warm .hand { color: var(--blue); }
+
+  /* Rótulos sobre los dibujos */
+  .lab { position: absolute; margin: 0; font-family: 'Caveat', cursive; line-height: 1; }
+
+  /* Flujo */
+  .flow { display: flex; flex-direction: column; gap: 8px; }
+  .flow-item { display: flex; align-items: center; gap: 14px; }
+  .flow-box { border: 2px solid var(--gray); border-radius: 8px; padding: 6px 14px; font-weight: 700; font-size: 16px; min-width: 150px; text-align: center; background: var(--white); }
+  .flow-box.o { border-color: var(--orange); }
+  .flow-box.b { border-color: var(--blue); color: var(--blue); }
+  .flow-label { font-size: 13px; color: var(--muted); }
+  .flow-arrow { font-size: 18px; color: var(--muted); padding-left: 70px; }
+
+  /* Comparación */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--gray); border-radius: 8px; overflow: hidden; }
+  .compare-header { background: var(--gray); color: var(--white); font-weight: 700; font-size: 16px; padding: 10px 16px; }
+  .compare-cell { padding: 10px 16px; font-size: 15px; line-height: 1.5; border-top: 1px solid var(--neutral); }
+
+  /* Tarjetas con cifra */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .card { background: var(--white); border-radius: 8px; padding: 16px 18px; }
+  .card .big { font-size: 44px; font-weight: 700; line-height: 1; }
+  .card .big.b { color: var(--blue); }
+
+  /* Panel blanco sobre la lámina naranja */
+  .panel { background: var(--white); border-radius: 8px; padding: 18px 22px; margin-top: 18px; color: var(--gray); font-size: 17px; line-height: 1.6; }
+
+  /* Pie con logo (solo en láminas claras) */
+  .foot { position: absolute; left: 60px; right: 60px; bottom: 22px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
+  .foot img { width: 77px; height: 24px; object-fit: contain; }
+
+  /* Navegación */
+  .nav { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; }
+  .nav-btn { font-family: inherit; font-size: 15px; font-weight: 700; background: var(--gray); border: none; color: var(--white); padding: 10px 24px; border-radius: 9999px; cursor: pointer; }
+  .nav-btn:disabled { opacity: 0.3; cursor: default; }
+  .nav-btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .slide-label { font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="progress-track" id="dots"></div>
+
+  <!-- AQUÍ VAN LAS LÁMINAS: <div class="slide" id="s1"> ... </div>, la primera con class="slide active".
+       Pie de cada lámina clara: <div class="foot"><img src="didi-logo.png" alt="DiDi"><span>Crédito</span></div>
+       La lámina de cierre: <div class="slide statement"> sin logo encima del naranja (va dentro del .panel). -->
+
+  <div class="nav">
+    <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>← Anterior</button>
+    <span class="slide-label" id="slideLabel">1 / {{TOTAL}}</span>
+    <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Siguiente →</button>
+  </div>
+</div>
+
+<script>
+  const total = {{TOTAL}};
+  let current = 1;
+
+  const dotsContainer = document.getElementById('dots');
+  for (let i = 1; i <= total; i++) {
+    const d = document.createElement('div');
+    d.className = 'progress-dot' + (i === 1 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    dotsContainer.appendChild(d);
+  }
+
+  function goTo(n) {
+    document.getElementById('s' + current).classList.remove('active');
+    dotsContainer.children[current - 1].classList.remove('active');
+    current = n;
+    document.getElementById('s' + current).classList.add('active');
+    dotsContainer.children[current - 1].classList.add('active');
+    document.getElementById('prevBtn').disabled = current === 1;
+    document.getElementById('nextBtn').disabled = current === total;
+    document.getElementById('slideLabel').textContent = current + ' / ' + total;
+  }
+
+  function changeSlide(dir) { goTo(current + dir); }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' && current < total) changeSlide(1);
+    if (e.key === 'ArrowLeft' && current > 1) changeSlide(-1);
+  });
+</script>
+</body>
+</html>

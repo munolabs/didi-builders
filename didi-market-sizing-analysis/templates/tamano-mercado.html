@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tamaño del mercado · Movilidad por app en Colombia</title>
+<meta name="claude:search" content="Estimación del tamaño del mercado de viajes por aplicación en Colombia con TAM, SAM y SOM, calculado de abajo hacia arriba, de arriba hacia abajo y por valor. Incluye supuestos con su fuente, escenarios bajo, base y alto, y validación cruzada. Estilo sobrio de informe, blanco con barras horizontales.">
+<style>
+:root{color-scheme:light;--bg:#FFFFFF;--card:#F5EDEB;--text:#3C2F38;--muted:#6E626B;--line:#E9E8E9;--accent:#0056EF;--didi:#FC4C02}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 'Didi Sans',Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+main{max-width:980px;margin:0 auto;padding:72px 24px 64px}
+h1{font-size:clamp(32px,5.5vw,46px);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:0 0 14px}
+h2{font-size:28px;font-weight:600;letter-spacing:-.01em;margin:0 0 12px;line-height:1.2}
+h3{font-size:19px;font-weight:600;margin:0 0 6px}
+p{margin:0 0 14px}
+.lede{font-size:20px;color:var(--muted);max-width:780px}
+.caption{font-size:12px;color:var(--muted)}
+section{margin-top:72px}
+.card{background:var(--card);border-radius:8px;padding:32px}
+.card.w{background:#fff;border:2px solid var(--line)}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:20px;margin-bottom:48px;border-bottom:1px solid var(--line)}
+.brand img{height:40px;width:auto;display:block}
+.brand span{font-size:14px;color:var(--muted);text-align:right}
+.funnel{display:grid;gap:18px;margin-top:8px}
+.row{display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:center}
+.row .lbl b{display:block;font-size:15px}.row .lbl span{font-size:13px;color:var(--muted)}
+.bar{display:flex;align-items:center;gap:14px;font-weight:600;font-size:16px;flex-wrap:wrap}
+.bar i{display:block;height:40px;border-radius:4px;background:#9A8F96;flex:none}
+.bar.b2 i{background:#3C2F38}.bar.b3 i{background:var(--didi)}.bar.b4 i{background:#0056EF}
+.bar small{font-weight:400;color:var(--muted);margin-left:6px;font-size:13px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.big{font-size:38px;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;padding:12px 14px;border-bottom:2px solid var(--text);font-weight:600;font-size:13px;color:var(--muted);vertical-align:bottom}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}.scroll table{min-width:680px}
+.tag{display:inline-block;font-size:11px;border-radius:999px;padding:1px 9px;border:1px solid currentColor;white-space:nowrap}
+.tag.d{color:#3C2F38}.tag.s{color:#0056EF}
+.flag{border-left:3px solid var(--text);padding:4px 0 4px 16px;margin:14px 0}
+.src{font-size:12px;color:var(--muted);line-height:1.7}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;background:var(--card);border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:nowrap}
+@media(max-width:600px){main{padding:48px 16px}.card{padding:22px}.row{grid-template-columns:1fr;gap:6px}.bar{font-size:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<div class="brand"><img src="didi-logo.png" alt="DiDi" width="128" height="40"><span>Taller DiDi Builders · Marketing CoE<br>Preparado por Muno Labs</span></div>
+<header>
+  <h1>Los colombianos gastan cerca de COP 8 billones al año en viajes por app</h1>
+  <p class="lede">TAM, SAM y SOM del mercado de viajes por aplicación en Colombia, visto desde DiDi. Cálculo de abajo hacia arriba, contrastado con un reporte de mercado y con un cálculo por valor.</p>
+  <p class="caption">Prueba del skill didi-market-sizing-analysis · Taller DiDi Builders · Diciembre de 2026 · Cifras en pesos corrientes; USD a la TRM de COP 3.507 (12–14 dic 2026). Escenario base con rango bajo y alto.</p>
+</header>
+
+<section>
+  <h2>De todo el mercado a lo que DiDi puede capturar</h2>
+  <div class="card w">
+    <div class="funnel">
+      <div class="row"><div class="lbl"><b>TAM</b><span>Gasto total en viajes por app</span></div><div class="bar"><i style="width:calc(100% * 0.5)"></i><span>COP 8,1 billones <small>≈ USD 2.320 M · rango 4,8–12,7</small></span></div></div>
+      <div class="row"><div class="lbl"><b>SAM</b><span>En las 18 ciudades de DiDi, sin corporativo</span></div><div class="bar b2"><i style="width:calc(81% * 0.5)"></i><span>COP 6,6 billones <small>≈ USD 1.870 M</small></span></div></div>
+      <div class="row"><div class="lbl"><b>SOM hoy</b><span>DiDi con 32,7% del SAM</span></div><div class="bar b3"><i style="width:calc(26% * 0.5)"></i><span>COP 2,2 billones <small>≈ USD 610 M</small></span></div></div>
+      <div class="row"><div class="lbl"><b>SOM 2029</b><span>Misma participación, mercado +10%/año</span></div><div class="bar b4"><i style="width:calc(35% * 0.5)"></i><span>COP 2,9 billones <small>≈ USD 815 M</small></span></div></div>
+    </div>
+    <p class="caption" style="margin-top:18px">Todas las cifras son valor bruto de los viajes (lo que paga el pasajero). El ingreso de la plataforma es una fracción: con una comisión supuesta del 20%, el TAM equivale a unos COP 1,6 billones (≈ USD 464 M) y el SOM actual de DiDi a unos COP 0,43 billones.</p>
+  </div>
+  <p style="margin-top:20px;max-width:820px"><b>Lo que cambia la lectura:</b> DiDi no es un entrante. La regla del skill de capturar entre 2% y 5% del SAM aplica a nuevos jugadores; aquí el SOM parte de la participación que DiDi ya tiene en usuarios activos y la pregunta real es cuánto puede ganar o defender.</p>
+</section>
+
+<section>
+  <h2>Cálculo principal: de abajo hacia arriba</h2>
+  <div class="formula">viajes/año = usuarios activos (4 apps) × viajes por usuario al mes × 12 × (1 + otras apps)<br>TAM = viajes/año × tarifa promedio</div>
+  <div class="grid3" style="margin-top:16px">
+    <div class="card"><h3>Viajes por usuario</h3><div class="big">3,05 / mes</div><p style="font-size:15px;margin:0">DiDi recorrió 1.370 M km en 2025. Con un viaje promedio de 7 km son ≈196 M viajes, repartidos entre ≈5,35 M usuarios activos.</p></div>
+    <div class="card"><h3>Viajes al año</h3><div class="big">≈ 581 M</div><p style="font-size:15px;margin:0">14,7 M usuarios activos en las cuatro apps grandes, más 8% por las demás apps. Son ≈1,6 M viajes al día.</p></div>
+    <div class="card"><h3>Tarifa promedio</h3><div class="big">COP 14.000</div><p style="font-size:15px;margin:0">Mezcla de carro, taxi y moto. Un UberX de 10 km en Bogotá ronda COP 14.000; la moto es más barata.</p></div>
+  </div>
+  <p class="caption" style="margin-top:12px">El truco del cálculo: medir viajes por usuario-app, y no por persona, evita estimar cuántas personas tienen más de una app.</p>
+</section>
+
+<section>
+  <h2>Supuestos y de dónde salen</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Variable</th><th>Bajo</th><th>Base</th><th>Alto</th><th>Origen</th></tr></thead>
+    <tbody>
+      <tr><td>Usuarios activos, 4 apps (cierre 4T 2025)</td><td class="n">14,7 M</td><td class="n">14,7 M</td><td class="n">14,7 M</td><td><span class="tag d">dato</span> Sensor Tower</td></tr>
+      <tr><td>Km recorridos por DiDi en 2025</td><td class="n">1.370 M</td><td class="n">1.370 M</td><td class="n">1.370 M</td><td><span class="tag d">dato</span> DiDi vía Portafolio</td></tr>
+      <tr><td>Usuarios activos promedio de DiDi, 4T 2025</td><td class="n">5,35 M</td><td class="n">5,35 M</td><td class="n">5,35 M</td><td><span class="tag d">dato</span> Sensor Tower (inicio 5,9 M y cierre 4,8 M)</td></tr>
+      <tr><td>Km por viaje</td><td class="n">9</td><td class="n">7</td><td class="n">6</td><td><span class="tag s">supuesto</span></td></tr>
+      <tr><td>Viajes por usuario-app al mes (resultado)</td><td class="n">2,37</td><td class="n">3,05</td><td class="n">3,56</td><td>Calculado</td></tr>
+      <tr><td>Peso de las demás apps (Cabify, Picap y otras)</td><td class="n">5%</td><td class="n">8%</td><td class="n">12%</td><td><span class="tag s">supuesto</span></td></tr>
+      <tr><td>Tarifa promedio</td><td class="n">COP 11.000</td><td class="n">COP 14.000</td><td class="n">COP 18.000</td><td><span class="tag s">supuesto</span> anclado en cotizaciones públicas de 2026</td></tr>
+      <tr><td>Comisión de la plataforma</td><td class="n">15%</td><td class="n">20%</td><td class="n">25%</td><td><span class="tag s">supuesto</span></td></tr>
+      <tr><td>Peso de las 18 ciudades de DiDi en el gasto</td><td class="n">75%</td><td class="n">85%</td><td class="n">90%</td><td><span class="tag s">supuesto</span></td></tr>
+      <tr><td>Segmento corporativo excluido del SAM</td><td class="n">5%</td><td class="n">5%</td><td class="n">5%</td><td><span class="tag s">supuesto</span></td></tr>
+      <tr><td>Participación de DiDi</td><td class="n">30%</td><td class="n">32,7%</td><td class="n">35%</td><td>Base: proxy de usuarios activos (Sensor Tower)</td></tr>
+      <tr><td>Crecimiento anual del mercado a 2029</td><td class="n">5%</td><td class="n">10%</td><td class="n">15,55%</td><td>Alto: CAGR de Deep Market Insights</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Escenarios</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>COP billones</th><th>Bajo</th><th>Base</th><th>Alto</th></tr></thead>
+    <tbody>
+      <tr><td>TAM · gasto en viajes</td><td class="n">4,8</td><td class="n"><b>8,1</b></td><td class="n">12,7</td></tr>
+      <tr><td>TAM · ingreso de plataformas</td><td class="n">0,7</td><td class="n"><b>1,6</b></td><td class="n">3,2</td></tr>
+      <tr><td>SAM</td><td class="n">3,4</td><td class="n"><b>6,6</b></td><td class="n">10,8</td></tr>
+      <tr><td>SOM hoy</td><td class="n">1,0</td><td class="n"><b>2,2</b></td><td class="n">3,8</td></tr>
+      <tr><td>SOM 2029</td><td class="n">1,2</td><td class="n"><b>2,9</b></td><td class="n">5,8</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="caption">El rango alto multiplica al bajo por más de 2,5. En el TAM, la tarifa promedio y los km por viaje son los supuestos que más mueven el resultado: son las dos cifras que más vale la pena medir con datos internos.</p>
+</section>
+
+<section>
+  <h2>Validación cruzada</h2>
+  <div class="grid3">
+    <div class="card">
+      <h3>De arriba hacia abajo</h3>
+      <div class="big">USD 880 M</div>
+      <p style="font-size:15px">Deep Market Insights estima el mercado de ridesharing en Colombia en USD 0,88 mil millones para 2025, con crecimiento anual de 15,55% hasta 2034.</p>
+      <div class="flag" style="font-size:14px">No define si mide gasto o ingreso de plataformas. Queda 1,9 veces por encima de nuestro ingreso de plataformas y en 0,38 veces de nuestro gasto. Ninguna comparación cae dentro del 30% que pide el skill.</div>
+    </div>
+    <div class="card">
+      <h3>Contraste con Bogotá</h3>
+      <div class="big">≈ 23%</div>
+      <p style="font-size:15px">Bogotá hace 12,1 M viajes al día (Encuesta de Movilidad 2023) y las plataformas son cerca del 3% (encuesta CCB 2024): ≈363.000 viajes al día, el 23% de los 1,6 M diarios del modelo. Es razonable para la ciudad más grande del país y la de mayor uso de apps.</p>
+      <p class="caption" style="margin:0">Mezcla dos encuestas distintas: sirve como orden de magnitud.</p>
+    </div>
+    <div class="card">
+      <h3>Por valor</h3>
+      <div class="big">COP 1.536</div>
+      <p style="font-size:15px">Valor del tiempo ahorrado por viaje: 10 minutos menos (estudio Ipsos sobre inDrive) a la hora de un salario mínimo de 2026 (≈COP 9.200). Es solo el 11% de la tarifa.</p>
+      <div class="flag" style="font-size:14px">El método por valor no sirve aquí: la gente no paga por ahorrar tiempo sino por acceso, seguridad y comodidad. El skill lo recomienda para categorías nuevas, y esta ya está madura.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Qué hacer con esto</h2>
+  <ol style="padding-left:22px;max-width:840px">
+    <li style="margin-bottom:12px"><b>Reemplazar los supuestos por datos internos.</b> DiDi conoce su tarifa promedio, sus km por viaje y su comisión real; con esas tres cifras el rango se cierra mucho.</li>
+    <li style="margin-bottom:12px"><b>Medir participación en viajes, no en usuarios activos.</b> El 32,7% es participación en usuarios; si DiDi tiene más viajes por usuario que la competencia, su SOM real es mayor.</li>
+    <li><b>Separar moto y carro.</b> Tienen tarifas distintas y Uber reporta que la moto duplica usuarios cada año: mezclarlas en un solo promedio oculta dónde está el crecimiento.</li>
+  </ol>
+</section>
+
+<section>
+  <h2 style="font-size:17px">Fuentes</h2>
+  <div class="src">Sensor Tower, “Top 5 Carpooling and Ridesharing Apps in Colombia Q4 2025” · Portafolio, “DiDi recorrió 1.370 millones de kilómetros en 2025” · Deep Market Insights, “Colombia Ridesharing Market Size &amp; Outlook, 2026–2034” (jun. 2026) · Bonafide Research, “Colombia Ride Hailing Services Market Overview, 2031” (cifra no comparable, no se usó) · Alcaldía de Bogotá, Encuesta de Movilidad 2023 · IEU Universidad Nacional, análisis de la Encuesta de movilidad y entornos urbanos CCB 2024 · DANE, Encuesta de Calidad de Vida 2025 (53,3 M habitantes) · Decreto 1469 de 2025 y Decreto 0159 de 2026 (salario mínimo 2026, COP 1.750.905) · Semana y Publimetro, estudio Ipsos sobre inDrive (2026) · cuantomecuesta.com, tarifas de Uber en Colombia (abr. 2026) · La República, Uber Moto (15-abr-2026) · TRM de la Superintendencia Financiera vía dolar.wilkinsonpc.com.co.</div>
+</section>
+
+</main>
+</body>
+</html>
